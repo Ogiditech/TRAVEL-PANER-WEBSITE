@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aureum Voyages | Bespoke Travel for the Discerning Few</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="preloader"><div class="loader-mark">AV</div></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#home" class="logo">AUREUM <span>VOYAGES</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#destinations">Destinations</a>
+      <a href="#services">Services</a>
+      <a href="#planner">Itinerary Planner</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact" class="nav-cta">Request Concierge</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="eyebrow">Private Travel Curation, Est. 2010</p>
+      <h1>Extraordinary Journeys,<br>Effortlessly Arranged.</h1>
+      <p class="hero-sub">A discreet, members-only travel design house crafting once-in-a-lifetime
+        experiences for those who expect nothing less than perfection.</p>
+      <div class="hero-actions">
+        <a href="#planner" class="btn btn-gold">Design My Itinerary</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num" data-target="18">0</span>+<p>Years Curating</p></div>
+        <div><span class="stat-num" data-target="94">0</span><p>Countries Served</p></div>
+        <div><span class="stat-num" data-target="600">0</span>+<p>Private Estates &amp; Villas</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations" class="destinations">
+    <div class="container">
+      <h2 class="section-title">Signature Destinations</h2>
+      <p class="section-sub">Hand-selected enclaves reserved for our clientele</p>
+      <div class="dest-filter" id="destFilter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="island">Private Islands</button>
+        <button class="filter-btn" data-filter="alpine">Alpine Retreats</button>
+        <button class="filter-btn" data-filter="city">Grand Cities</button>
+        <button class="filter-btn" data-filter="safari">Safari &amp; Wild</button>
+      </div>
+      <div class="dest-grid" id="destGrid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title light">Concierge Services</h2>
+      <p class="section-sub light">Every detail, considered</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">✈</div>
+          <h3>Private Aviation</h3>
+          <p>Global jet charter, empty-leg optimization and dedicated flight crews on standby 24/7.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚓</div>
+          <h3>Yacht &amp; Superyacht Charter</h3>
+          <p>Fully crewed vessels from 40m to 140m, with bespoke itineraries across every ocean.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏛</div>
+          <h3>Private Estate Access</h3>
+          <p>Exclusive villas, châteaux and residences unavailable through any public listing.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛡</div>
+          <h3>Executive Protection</h3>
+          <p>Discreet close-protection teams and secure ground transport in every destination.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍽</div>
+          <h3>Private Culinary</h3>
+          <p>Michelin-caliber chefs and sommeliers arranged for private residences and voyages.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎟</div>
+          <h3>Access &amp; Experiences</h3>
+          <p>Sold-out premieres, closed museum tours, and invitation-only gatherings, arranged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planner" class="planner">
+    <div class="container">
+      <h2 class="section-title">Bespoke Itinerary Planner</h2>
+      <p class="section-sub">Outline your preferences — our travel designers refine every detail</p>
+
+      <div class="planner-wrap">
+        <form id="plannerForm" class="planner-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pName">Full Name</label>
+              <input type="text" id="pName" name="pName" placeholder="e.g. Alexandra Whitmore" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="pEmail">Email</label>
+              <input type="email" id="pEmail" name="pEmail" placeholder="you@example.com" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pDestination">Preferred Region</label>
+              <select id="pDestination" name="pDestination" required>
+                <option value="">Select a region</option>
+                <option value="mediterranean">Mediterranean &amp; Riviera</option>
+                <option value="caribbean">Caribbean &amp; Private Islands</option>
+                <option value="alps">The Alps</option>
+                <option value="asia">Asia Pacific</option>
+                <option value="africa">Africa &amp; Safari</option>
+                <option value="undecided">Undecided — Surprise Me</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="pTravelers">Travelers</label>
+              <input type="number" id="pTravelers" name="pTravelers" min="1" max="40" value="2" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pStart">Departure Date</label>
+              <input type="date" id="pStart" name="pStart" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="pNights">Duration (nights)</label>
+              <input type="range" id="pNights" name="pNights" min="3" max="30" value="7">
+              <output id="pNightsOut">7 nights</output>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Experience Focus</label>
+            <div class="chip-group" id="chipGroup">
+              <button type="button" class="chip" data-chip="privacy">Absolute Privacy</button>
+              <button type="button" class="chip" data-chip="adventure">Adventure</button>
+              <button type="button" class="chip" data-chip="wellness">Wellness &amp; Longevity</button>
+              <button type="button" class="chip" data-chip="culinary">Culinary</button>
+              <button type="button" class="chip" data-chip="culture">Art &amp; Culture</button>
+              <button type="button" class="chip" data-chip="family">Multi-Generational Family</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pBudget">Indicative Budget (USD per trip)</label>
+            <input type="range" id="pBudget" name="pBudget" min="50000" max="2000000" step="10000" value="250000">
+            <output id="pBudgetOut">$250,000</output>
+          </div>
+
+          <div class="form-group">
+            <label for="pNotes">Notes for Your Travel Designer</label>
+            <textarea id="pNotes" name="pNotes" rows="3" placeholder="Dietary needs, security requirements, special occasions..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">Submit Itinerary Request</button>
+        </form>
+
+        <aside class="planner-summary" id="plannerSummary">
+          <h3>Your Itinerary Snapshot</h3>
+          <ul>
+            <li><span>Traveler</span><strong id="sumName">—</strong></li>
+            <li><span>Region</span><strong id="sumDest">—</strong></li>
+            <li><span>Travelers</span><strong id="sumTravelers">2</strong></li>
+            <li><span>Departure</span><strong id="sumStart">—</strong></li>
+            <li><span>Duration</span><strong id="sumNights">7 nights</strong></li>
+            <li><span>Focus</span><strong id="sumFocus">—</strong></li>
+            <li><span>Budget</span><strong id="sumBudget">$250,000</strong></li>
+          </ul>
+          <div class="estimate-box">
+            <p>Estimated Concierge Tier</p>
+            <h4 id="tierName">Signature</h4>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Words From Our Clientele</h2>
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <blockquote class="testimonial active">
+            <p>"Aureum arranged our family's six-week odyssey across three continents without a single misstep. Extraordinary discretion."</p>
+            <cite>— Private Client, Geneva</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"They secured a wing of a museum for my wife's birthday. I still don't know how. That is exactly the point."</p>
+            <cite>— Private Client, Singapore</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"Our yacht charter was rerouted mid-voyage due to weather — resolved before we even noticed a change was needed."</p>
+            <cite>— Private Client, Monaco</cite>
+          </blockquote>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container contact-inner">
+      <div>
+        <h2 class="section-title">Request Your Private Consultation</h2>
+        <p class="section-sub">By invitation and referral. Response within 24 hours.</p>
+      </div>
+      <form id="contactForm" class="contact-form" novalidate>
+        <input type="text" id="cName" placeholder="Full Name" required>
+        <input type="email" id="cEmail" placeholder="Email Address" required>
+        <input type="tel" id="cPhone" placeholder="Phone (with country code)" required>
+        <button type="submit" class="btn btn-gold btn-block">Request Callback</button>
+        <p class="form-status" id="contactStatus"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="logo footer-logo">AUREUM <span>VOYAGES</span></div>
+    <p>&copy; <span id="year"></span> Aureum Voyages. All journeys handled with absolute discretion.</p>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
